@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #14120f;
+  --color-raised: #191611;
+  --color-ink: #f2ede3;
+  --color-muted: #a29a8c;
+  /* #6d6558 was prettier but only reached 3.25:1 on --color-bg, which fails WCAG AA
+     for the 10.5px mono labels and year stamps it is used on. This clears 4.5:1. */
+  --color-faint: #857c6c;
+  --color-line: #23201a;
+  --color-line-soft: #1d1a15;
+  --color-accent: #c9a882;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* The sticky mobile bar would otherwise cover anchored headings. */
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.656rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--color-faint);
+}
