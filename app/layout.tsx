@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 const description =
-  "Senior product engineer in Mexico City. I work on the parts that get slow, get tangled, or move money.";
+  "Senior product engineer in Guadalajara, Mexico";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

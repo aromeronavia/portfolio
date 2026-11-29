@@ -6,7 +6,6 @@ export type Role = {
   role: string;
   period: string;
   href?: string;
-  /** Slug of a case study in content/work. Absent means the row does not link. */
   caseStudy?: string;
   description: ReactNode;
 };
@@ -20,9 +19,9 @@ export const work: Role[] = [
     caseStudy: "prefix",
     description: (
       <>
-        Raised a seed round with a team of three engineers. Cut P95 initial load from{" "}
-        <Metric>8s → 500ms</Metric> and CI from <Metric>18min → 4min</Metric>. Set the
-        Domain-Driven Design boundaries the product team now argues in.
+        Full-stack development from creating PRDs, Design, Execution, Measuring and Completion of projects.
+
+        Established a culture of continuous integration, added monitoring and logging to our system to detect important points of failure, made our app 8x faster to load on the most critical endpoints. Heavy user of Claude Code with plugins like Superpowers to write specifications and implement, alongside with MCPs to fetch information faster and build dashboards.
       </>
     ),
   },
@@ -34,9 +33,14 @@ export const work: Role[] = [
     caseStudy: "keep",
     description: (
       <>
-        Managed multiple teams, including managers. Built payments and currency conversion moving{" "}
-        <Metric>$10M CAD/mo</Metric> across six currencies. Introduced DORA metrics across the
-        25-engineer org; time to merge fell <Metric>9d → 2d</Metric> in some teams.
+        Joined as the Banking EM, then promoted by CTO to DX & Infra Manager. My stack was Typescript, Prisma, Turborepo, Next.js, Terraform, and AWS.
+
+- Built payments and currency-conversion that moved $10M CAD/month across 6 currencies worldwide (Banking team, first 4 months)
+
+- Cut CI from 27min to 10min (P95) and 15min to 5min on average runs
+- Introduced DORA metrics to measure engineering performance and identifying bottlenecks across a team of 25 engineers. Helped reduce our Time to Merge in some teams from 9 days to 2 days
+- Worked with Infra Contractor to maintain our infrastructure with Terraform
+In charge of our security, collaborating with SOC 2 reports and vendor management
       </>
     ),
   },
@@ -48,9 +52,6 @@ export const work: Role[] = [
     caseStudy: "neurelo",
     description: (
       <>
-        Connect a database, get an API. Designed the first UI in Figma, built it in Next.js, then
-        wrote query and migration internals in <Metric>Rust</Metric>. Hired the founding product
-        team. The company shut down in 2024.
       </>
     ),
   },
@@ -61,9 +62,9 @@ export const work: Role[] = [
     href: "https://web.archive.org/web/20220313122453/https://pesto.app/",
     description: (
       <>
-        Joined the platform I had spent two years reporting bugs to as a user, as its third
-        engineer. Rebuilt the meeting rooms. It shut down that October and we all met in San
-        Francisco to say goodbye.
+        Joined a virtual meetings platform I had spent two years reporting bugs to as a user, as its 5th
+        engineer. Worked on Pesto V2 to improve the experience of our users in our meeting rooms.
+        It shut down that October and we all met in San Francisco to say goodbye. Mostly used Typescript.
       </>
     ),
   },

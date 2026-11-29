@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-line pt-8 pb-14">
       <p className="font-display text-xl font-light leading-snug text-ink md:text-2xl">
-        Building something hard?
+        Don't be shy!
       </p>
 
       <a

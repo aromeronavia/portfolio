@@ -24,12 +24,11 @@ export default function Home() {
 
           <main id="main">
             <h1 className="max-w-[16ch] font-display text-[2rem] font-light leading-[1.14] tracking-tight text-ink md:text-[2.75rem]">
-              Ten years making software <em className="italic text-accent">that holds up.</em>
+              Ten years working at <em className="italic text-accent">Startups.</em>
             </h1>
 
             <p className="mt-5 max-w-[52ch] text-[0.938rem] leading-[1.72] text-muted">
-              I work on the parts that get slow, get tangled, or move money. Payments, migrations,
-              CI pipelines, and the P95 nobody wants to own. Currently building at{" "}
+              Software engineer that puts attention to detail in AI times. I've built Payments Infrastructure, SaaS Products, AI Fullstack Companies and owned the P95 nobody wants to. Currently building at{" "}
               <a
                 href="https://useprefix.com"
                 target="_blank"
@@ -61,17 +60,26 @@ export default function Home() {
               <div className="mt-5 max-w-[62ch] space-y-4 text-[0.888rem] leading-[1.72] text-muted">
                 <p>
                   I studied Computer Science at ITESO in Guadalajara and have spent the decade since
-                  in startups — twice as one of the first engineers, once as the manager, and now
-                  back where I am most useful, writing the code.
+                  in startups. I've been both a Software Engineer and a Manager, it depends on the company but
+                  I usually take leadership roles once I join as an Engineer.
                 </p>
                 <p>
-                  Two of the companies on this page no longer exist. I would rather work on
-                  something that might fail than something that cannot matter.
+                  Most of the companies on this page no longer exist (Keep, Neurelo, Pesto, GoExpedi).
+                  I would rather work on something that might fail than something that cannot matter.
                 </p>
                 <p>
-                  Away from the keyboard I play padel, badly and constantly, which is why I built a
-                  league app for it. I am also a musician, which is why the guitar and piano tools
-                  above exist. Every hobby I have eventually becomes a repository.
+                  Away from the keyboard I play padel, I created a <a
+                    href="https://padeldeuce.com"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-muted"
+                  >padel app</a> with 3 paying customers, and <a
+                    href="https://soundcloud.com/watashiwabeto"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-muted">
+                    compose music.
+                  </a>
                 </p>
               </div>
             </section>

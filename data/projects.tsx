@@ -16,7 +16,7 @@ export const projects: Project[] = [
     description: (
       <>
         League and tournament management for padel clubs, priced <Metric>90%</Metric> under the
-        incumbent monopoly. <Metric>3</Metric> paying customers.
+        incumbent monopoly. <Metric>2</Metric> paying customers.
       </>
     ),
   },
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     description: (
       <>
         A shared pixel canvas in <Metric>Rust</Metric> and vanilla JavaScript. I posted it to
-        Instagram; strangers filled it in under a day.
+        Instagram and friends started filling it in under a day, around 10k pixels drawn!
       </>
     ),
   },
@@ -34,12 +34,12 @@ export const projects: Project[] = [
     name: "Fret Explorer",
     year: "2021",
     href: "https://618d475f7af86f000a6111e5--quirky-raman-ae5efa.netlify.app/",
-    description: <>Greek scales mapped onto a guitar neck. I built it to learn them. It worked.</>,
+    description: <>Greek scales mapped onto a guitar neck. It looks awful but it worked for me to learn</>,
   },
   {
     name: "Piano Keyboard",
     year: "2021",
     href: "http://pianokeyboard.xyz",
-    description: <>A musician who codes eventually builds an instrument.</>,
+    description: <>Built a Keyboard with vue.js and all the CSS done manually. Was a fun experiment to play with the browser WebAudioAPI</>,
   },
 ];

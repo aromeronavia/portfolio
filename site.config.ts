@@ -1,20 +1,15 @@
 export const site = {
   name: "Alberto Romero",
   role: "Senior Product Engineer",
-  location: "Mexico City",
+  location: "Guadalajara, Mexico",
   timezone: "UTC−6",
   email: "aromeronavia@gmail.com",
-  url: "https://albertoromero.dev",
+  url: "https://www.aromeronavia.com/",
 
-  /**
-   * Alberto is employed and his colleagues can read this page. Neutral by default.
-   * Swap to the commented line the day he starts looking — nothing else changes.
-   */
   availability: "Currently at Prefix",
-  // availability: "Open to senior & staff roles",
-  availabilityIsOpen: false,
+  availabilityIsOpen: true,
 
-  cv: "/alberto-romero-cv.pdf",
+  cv: "/resume.pdf",
 
   socials: [
     { label: "gh", name: "GitHub", href: "https://github.com/aromeronavia" },
