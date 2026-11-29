@@ -4,19 +4,27 @@ import { Metric } from "@/components/Metric";
 export type Project = {
   name: string;
   year: string;
+  /** External link. Ignored when a published case study exists; the case study links out instead. */
   href?: string;
+  /** Slug of a case study in content/work. */
+  caseStudy?: string;
+  /** Links are allowed only when the card has neither href nor caseStudy (no nested links). */
   description: ReactNode;
 };
+
+const inlineLink =
+  "text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-muted";
 
 export const projects: Project[] = [
   {
     name: "Padel Deuce",
     year: "2025",
     href: "https://padeldeuce.com",
+    caseStudy: "padel-deuce",
     description: (
       <>
         League and tournament management for padel clubs, priced <Metric>90%</Metric> under the
-        incumbent monopoly. <Metric>2</Metric> paying customers.
+        incumbent. <Metric>3</Metric> paying customers.
       </>
     ),
   },
@@ -25,21 +33,31 @@ export const projects: Project[] = [
     year: "2024",
     description: (
       <>
-        A shared pixel canvas in <Metric>Rust</Metric> and vanilla JavaScript. I posted it to
-        Instagram and friends started filling it in under a day, around 10k pixels drawn!
+        A shared pixel canvas in Rust and vanilla JavaScript. I posted it on Instagram, friends
+        started filling it in within a day, and around <Metric>10k</Metric> pixels got drawn.
       </>
     ),
   },
   {
-    name: "Fret Explorer",
+    name: "Music tools",
     year: "2021",
-    href: "https://618d475f7af86f000a6111e5--quirky-raman-ae5efa.netlify.app/",
-    description: <>Greek scales mapped onto a guitar neck. It looks awful but it worked for me to learn</>,
-  },
-  {
-    name: "Piano Keyboard",
-    year: "2021",
-    href: "http://pianokeyboard.xyz",
-    description: <>Built a Keyboard with vue.js and all the CSS done manually. Was a fun experiment to play with the browser WebAudioAPI</>,
+    description: (
+      <>
+        A{" "}
+        <a href="http://pianokeyboard.xyz" target="_blank" rel="noreferrer" className={inlineLink}>
+          piano keyboard
+        </a>{" "}
+        built with Vue, hand-written CSS and the Web Audio API, and{" "}
+        <a
+          href="https://618d475f7af86f000a6111e5--quirky-raman-ae5efa.netlify.app/"
+          target="_blank"
+          rel="noreferrer"
+          className={inlineLink}
+        >
+          Fret Explorer
+        </a>
+        , which maps the Greek modes onto a guitar neck. Not pretty, but I learned from both.
+      </>
+    ),
   },
 ];

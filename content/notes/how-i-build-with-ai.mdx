@@ -1,0 +1,69 @@
+---
+title: How I build with AI
+date: 2026-11-28
+summary: >-
+  My loop for shipping product with Claude Code: prototype, write the spec, implement against it,
+  measure. Plus where it breaks and how I check its work.
+draft: true
+---
+
+AI changed what I can contribute to a startup. I still write the code, but now I also write the
+product document, make the mockups to get everyone aligned, and set up the measurement that tells
+us whether the feature worked. This is the loop I use.
+
+## 1. Prototype to agree on a direction
+
+Before a spec, I make something people can click. I use v0 and Lovable for this. The prototype
+isn't the product; it's a way to end the "what are we building?" conversation in an afternoon
+instead of a week.
+
+<Draft>
+
+A real example from work, without anything confidential: what did you prototype, and what did the
+prototype settle that a document wouldn't have?
+
+</Draft>
+
+## 2. Write the spec before the code
+
+I use Claude Code with the Superpowers plugin to brainstorm and write a specification first:
+goals, constraints, what's out of scope, how we'll know it worked. The agent asks questions I'd
+otherwise skip, and the spec becomes the thing I review, instead of a thousand lines of diff.
+
+## 3. Implement against the spec
+
+Then the agent implements the spec in small steps, and I review each one. MCP servers let it pull
+the information it needs (logs, data, tickets) without me copying and pasting between tabs.
+
+<Draft>
+
+What does your review look like? What do you always check by hand? When do you stop the agent and
+write the code yourself?
+
+</Draft>
+
+## 4. Measure
+
+A feature isn't done when it merges. It's done when PostHog shows people using it, or shows they
+aren't, which is also useful to know. I use MCPs to build those dashboards quickly, too.
+
+## A worked example: this site
+
+This portfolio started as a written spec: no images, typography only, a performance budget,
+every claim matching my résumé. From there:
+
+- Frontmatter is validated with Zod, so a typo fails the build instead of shipping a broken page.
+- Playwright and axe check every route for errors and accessibility problems.
+- A test fails the build if the landing page grows past its weight budget.
+- A guard fails the build if a note-to-self is left in published content. Unfinished sections go
+  in a draft block that only renders on my machine.
+
+The agent wrote much of the code. The spec, the constraints and the checks are what made it mine.
+
+<Draft>
+
+Where does AI-assisted development fail for you? Name one specific time it confidently got
+something wrong and how you caught it. This paragraph is what makes the post credible; without it,
+it reads as an ad.
+
+</Draft>

@@ -6,10 +6,22 @@ export const site = {
   email: "aromeronavia@gmail.com",
   url: "https://www.aromeronavia.com/",
 
+  /** The landing page h1 and the social card both read this, so they cannot drift apart. */
+  headline: {
+    lead: "Ten years at startups. Now shipping with agents,",
+    accent: "still owning the P95.",
+  },
+
   availability: "Currently at Prefix",
   availabilityIsOpen: true,
 
   cv: "/resume.pdf",
+
+  /**
+   * Compressed bytes the landing page may transfer, enforced by tests/site.spec.ts
+   * and printed in the footer. The site claims a P95 win; it should be fast itself.
+   */
+  pageWeightBudgetKb: 275,
 
   socials: [
     { label: "gh", name: "GitHub", href: "https://github.com/aromeronavia" },

@@ -1,0 +1,66 @@
+---
+title: A trailing comma in someone else's library
+date: 2026-11-28
+summary: >-
+  Our generated SQL started coming out invalid. The bug was in handlebars-rust, so I fixed it there
+  instead of working around it.
+draft: true
+---
+
+At Neurelo I shipped Custom Queries: a way for users to go beyond the auto-generated APIs. Under the
+hood we built raw SQL from Handlebars templates, rendered by
+[handlebars-rust](https://github.com/sunng87/handlebars-rust).
+
+Then some queries started coming out syntactically invalid.
+
+## The bug
+
+When a template rendered an array directly, handlebars-rust added a comma and a space after every
+element, including the last one. `[1, 2, 3]` came out as `[1, 2, 3, ]`. Fine in an HTML page,
+invalid in a SQL query.
+
+<Draft>
+
+What did the template look like, and where did the array end up in the query? A short, anonymized
+example of the template and the broken SQL would make this concrete.
+
+</Draft>
+
+## Fix it upstream or work around it?
+
+A workaround would have been easy: post-process the output, or format arrays ourselves before they
+reached the template. But then every user of the library keeps the bug, and our code carries a
+patch for someone else's problem forever.
+
+The fix itself was small. In the code that renders JSON values, only add the separator between
+elements, not after the last one:
+
+```rust
+Json::Array(ref a) => {
+    let mut buf = String::new();
+    buf.push('[');
+    for (i, value) in a.iter().enumerate() {
+        buf.push_str(value.render().as_ref());
+
+        if i < a.len() - 1 {
+            buf.push_str(", ");
+        }
+    }
+    buf.push(']');
+    buf
+}
+```
+
+I added a test for it, updated an existing test that had been asserting the trailing commas, and
+[opened the pull request](https://github.com/sunng87/handlebars-rust/pull/588). It was merged in
+June 2023.
+
+## Why it's worth doing
+
+<Draft>
+
+What do you take from this? For example: reading other people's code is a skill worth practicing,
+small upstream fixes are often faster than they look, or how you decide between a workaround and an
+upstream fix. One or two paragraphs, your opinion.
+
+</Draft>

@@ -1,87 +1,101 @@
 ---
 title: Money that has to be exactly right
 company: Keep
-role: Engineering Manager
+role: Engineering Manager, Banking & Infra
 period: 2023 — 2025
 summary: >-
-  Payments and currency conversion moving ten million Canadian dollars a month across six
-  currencies. Then two years learning that the hardest part of engineering management is
-  measurement.
+  I joined Keep as the Banking engineering manager and built payments and currency conversion that
+  moved $10M CAD a month across six currencies. Then the CTO promoted me to DX & Infra Manager,
+  where most of the job turned out to be measurement.
 stack:
   - TypeScript
-  - PostgreSQL
+  - Next.js
+  - Prisma
+  - Turborepo
   - Terraform
+  - AWS
   - Span.app
   - Pullpo.io
 metrics:
   - value: "$10M CAD"
-    label: Moved per month
-  - value: "6"
-    label: Currencies
+    label: Moved per month, 6 currencies
+  - value: "27 → 10min"
+    label: CI at P95
   - value: "9d → 2d"
     label: Time to merge, some teams
 ---
 
-I joined Keep on the banking team and spent my first four months building payments and
-currency conversion. By the end of it the system was moving ten million Canadian dollars a month
-across six currencies.
+## Payments
 
-Payments are the only kind of software where a bug has a unit. Not "a bad user experience" —
-four hundred and twelve dollars, belonging to someone, in the wrong place.
+I spent my first four months on the banking team building payments and currency conversion. By the
+end, the system was moving $10M CAD a month across six currencies.
 
-## The part that is not arithmetic
+With payments, a bug has a unit. It isn't "a bad experience". It's a specific amount of someone's
+money in the wrong place.
 
-Currency conversion looks like multiplication. It is not.
+Currency conversion looks like multiplication, but it isn't. A rate is fetched at one moment, the
+user agrees to it at another, and the transaction settles at a third. Each gap is a place where
+money can appear or disappear. The hard part is not computing the number. It's deciding which
+moment is the source of truth, and defending that choice.
 
-A conversion has a rate, and a rate has a time, and the time you fetched the rate is not the time
-the user agreed to it, which is not the time the transaction settles. Every one of those gaps is
-a place where money can be created or destroyed. The engineering problem is not computing the
-number; it is deciding, and then defending, which moment is the truth.
+<Draft>
 
-> **TODO — Alberto:** This is where the case study earns its keep. Describe the model you landed
-> on. Where was the rate captured? What happened when settlement moved? Did you model money as a
-> value object with a currency attached, or did you have a near-miss where a float or a bare
-> integer crossed a boundary? Concretely: **what did you get wrong first, and how did you find
-> out?** The wrong-first story is the one that proves you have actually done this. Everyone can
-> describe the correct design in retrospect.
+Describe the model you landed on. Where was the rate captured? What happened when settlement
+moved? Did you model money as a value with its currency attached, or did a float or a bare integer
+cross a boundary once? Most important: what did you get wrong first, and how did you find out?
+That story proves you have actually done this.
 
-## Managing
+</Draft>
 
-I moved from the banking team to managing multiple teams, including managers.
+## From banking to DX & Infra
 
-The honest summary of that transition is that I got further from the thing I am best at. I do not
-regret it — you learn things about how software gets made that you cannot learn from inside a
-pull request — but it is why I am an individual contributor again, and why I will say so in an
-interview rather than let someone discover it.
+After the banking work, the CTO promoted me to DX & Infra Manager: developer experience, CI,
+infrastructure and security for the whole engineering org.
 
-## You cannot fix what you refuse to measure
+<Draft>
 
-The org had twenty-five engineers and no shared idea of whether it was fast or slow. Everyone had
-a feeling. The feelings disagreed.
+What did moving into management teach you? And why are you back to being an engineer at Prefix?
+Two short paragraphs, in your own words.
 
-I introduced DORA metrics — deployment frequency, lead time, change failure rate, time to
-restore — instrumented with Span.app and Pullpo.io. The point was never the dashboard. The point
-was that "review is slow" became "time to merge is nine days on this team and two on that one,
-and here is what the fast team does differently."
+</Draft>
 
-In some teams, time to merge fell from nine days to two. Not all of them. The teams where it
-worked were the teams where the number embarrassed someone with the authority to change how
-review was scheduled. Where it didn't work, the number was simply absorbed into the ambient
-noise of the week. That is a management lesson, not an engineering one, and it cost me most of a
-year to learn.
+## You can't fix what you don't measure
+
+The org had 25 engineers and no shared idea of whether we were fast or slow. Everyone had an
+opinion, and the opinions disagreed.
+
+I introduced DORA metrics (deployment frequency, lead time, change failure rate and time to
+restore), measured with Span.app and Pullpo.io. The dashboard was never the point. The point was
+turning "review is slow" into "time to merge is nine days on this team and two on that one, and
+here is what the fast team does differently."
+
+<BeforeAfter label="Time to merge, some teams" before="9d" after="2d" />
+
+It worked in some teams, not all. It worked where the number bothered someone with the authority to
+change how review was done. Where nobody like that cared, the number became background noise. That
+is a management lesson, not an engineering one, and it took me most of a year to learn it.
 
 ## CI, again
 
-Twenty-seven minutes to ten at P95; fifteen to five on an average run.
+<BeforeAfter label="CI at P95" before="27min" after="10min" />
 
-> **TODO — Alberto:** One paragraph on how. If it was the same set of moves as at Prefix, say so
-> — a reader will find it *more* convincing that you have a repeatable method than that you had
-> two unrelated flashes of insight.
+<BeforeAfter label="CI, average run" before="15min" after="5min" />
 
-## Infrastructure and the SOC 2 tax
+<Draft>
 
-I worked with our infrastructure contractor to maintain Terraform and with vendors through SOC 2.
+One paragraph on how. If it was the same set of moves as at Prefix, say so: a repeatable method is
+more convincing than two unrelated wins.
 
-There is no glamour in this paragraph and I have left it short on purpose. It is here because a
-staff-level reader knows that someone has to own the boring, load-bearing, audit-shaped work, and
-notices who volunteers.
+</Draft>
+
+## Infrastructure and security
+
+I maintained our infrastructure in Terraform with an infra contractor, and I owned security,
+including SOC 2 reports and vendor management. It isn't glamorous, but someone has to own it, and
+I'd rather it be someone who cares.
+
+<Draft>
+
+What would you do differently?
+
+</Draft>

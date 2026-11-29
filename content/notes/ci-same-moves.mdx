@@ -1,0 +1,46 @@
+---
+title: The same moves cut CI at two companies
+date: 2026-11-28
+summary: >-
+  27 minutes to 10 at Keep, 18 to 4 at Prefix. Different codebases, different teams, and mostly the
+  same playbook.
+draft: true
+---
+
+I've made CI faster at two companies:
+
+<BeforeAfter label="Keep · CI at P95" before="27min" after="10min" />
+
+<BeforeAfter label="Prefix · CI pipeline" before="18min" after="4min" />
+
+Slow CI costs more than the minutes on the clock. When a pipeline takes eighteen minutes, you
+switch to something else and lose the thread, and pull requests get bigger because each push is
+expensive. At four minutes you wait for it and stay on the problem.
+
+## The playbook
+
+<Draft>
+
+List the moves in the order you'd make them, one short paragraph each, with the minutes each one
+saved where you know it. Likely candidates: measuring each step first, caching dependencies and
+build output, running jobs in parallel, splitting or sharding the test suite, only running what
+changed (Turborepo), removing duplicate installs. Only include the ones you actually did.
+
+</Draft>
+
+## What didn't work
+
+<Draft>
+
+Anything you tried that didn't help, or made things worse? This is the section readers remember.
+
+</Draft>
+
+## Keeping it fast
+
+<Draft>
+
+CI gets slow again unless someone watches it. How do you keep it fast: a time budget, an alert, a
+dashboard, an owner?
+
+</Draft>

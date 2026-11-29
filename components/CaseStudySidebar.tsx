@@ -24,6 +24,24 @@ export function CaseStudySidebar({ study }: { study: CaseStudy }) {
           <dt className="label uppercase">Period</dt>
           <dd className="mt-1.5 font-mono text-[0.75rem] text-muted">{study.period}</dd>
         </div>
+        {study.href && (
+          <div className="border-t border-line py-2.5">
+            <dt className="label uppercase">Site</dt>
+            <dd className="mt-1.5 text-[0.8rem]">
+              <a
+                href={study.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ink"
+              >
+                {new URL(study.href).hostname.replace(/^www\./, "")}
+                <span aria-hidden className="ml-1 font-mono text-faint">
+                  ↗
+                </span>
+              </a>
+            </dd>
+          </div>
+        )}
         <div className="border-y border-line py-2.5">
           <dt className="label uppercase">Stack</dt>
           <dd className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[0.72rem] text-muted">

@@ -17,6 +17,10 @@ export function Footer() {
       <p className="mt-4 text-center font-mono text-[0.688rem] uppercase tracking-[0.1em] text-faint md:text-left">
         {site.location} · {site.timezone}
       </p>
+
+      <p className="mt-2 text-center font-mono text-[0.688rem] text-faint md:text-left">
+        This page ships under {site.pageWeightBudgetKb} KB. A test fails the build if it grows.
+      </p>
     </footer>
   );
 }

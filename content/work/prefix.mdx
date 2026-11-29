@@ -3,94 +3,103 @@ title: Eight seconds to five hundred milliseconds
 company: Prefix
 role: Senior Product Engineer
 period: 2025 —
+href: https://useprefix.com
 summary: >-
-  A maintenance platform that three of us raised a seed round on. It loaded in eight seconds.
-  Then it didn't.
+  Prefix is a maintenance platform. I'm one of three product engineers who helped raise its seed
+  round. When I started, the app took eight seconds to load and CI took eighteen minutes.
 stack:
   - TypeScript
   - Next.js
   - PostgreSQL
   - Datadog
   - PostHog
+  - Leaflet
 metrics:
   - value: "8s → 500ms"
     label: P95 initial load
   - value: "18min → 4min"
     label: CI pipeline
   - value: "3"
-    label: Engineers, one seed round
+    label: Product engineers, one seed round
 ---
 
-There were three of us. We had raised a seed round, we had customers using the product in the
-field, and the application took eight seconds to become useful. Not to respond — to become
-useful. A field technician standing in a parking lot with one bar of signal was waiting eight
-seconds to find out where his next job was.
+## The problem
 
-Nobody had done anything wrong. The eight seconds were the accumulated cost of a year of correct
-individual decisions.
+We were three product engineers with customers using Prefix every day, and the app took eight
+seconds to load at P95. Nobody had made a bad decision. The eight seconds were a year of
+reasonable decisions added together.
 
-## Measuring before touching anything
+## Measure first
 
-The first thing I did was not a performance fix. It was installing Datadog, because I did not
-trust anyone's intuition about what was slow, including mine.
+Before changing any code I set up Datadog APM and logs. I didn't trust anyone's guess about what
+was slow, including my own.
 
-We already had PostHog for session recordings and product events, which told us what users were
-trying to do. Datadog told us what the system was doing while they tried. Between the two, a
-performance problem stops being a matter of taste and becomes a matter of record.
+We already had PostHog, and I added event tracking, session recordings and dashboards on top of
+it. PostHog shows what users are trying to do. Datadog shows what the system is doing while they
+try. With both, "the app feels slow" becomes a list of specific requests with specific numbers.
 
-> **TODO — Alberto:** This is the part only you can write. What did the P95 waterfall actually
-> show? Was it a slow query, an over-fetching server component, an unbounded payload, a cold
-> serverless start, a blocking third-party script? Name the specific thing, show the number
-> before and the number after. The specificity *is* the credibility. One paragraph, one fix,
-> one measurement — repeat for each of the two or three things that mattered.
+<Draft>
 
-## What the numbers bought
+What did the P95 waterfall actually show? A slow query, an over-fetching server component, an
+unbounded payload, a cold start, a blocking third-party script? For each of the two or three fixes
+that mattered: name it, give the number before and after. One short paragraph per fix.
 
-P95 initial load went from eight seconds to five hundred milliseconds. That is the headline, and
-it is the least interesting part.
+</Draft>
 
-The interesting part is what became possible afterward. When a page is fast, users stop batching
-their work. They stop opening the app once in the morning and screenshotting what they need.
-They start using it as a reference, dozens of times a day, which is what a maintenance platform
-is supposed to be.
+## The result
 
-> **TODO — Alberto:** Did you see this in the PostHog data? Sessions per user per day, or time
-> between sessions, before and after. If you have that number, it is the strongest sentence on
-> this page, because it connects an engineering metric to a product outcome. If you don't have
-> it, cut this section rather than hand-wave it.
+<BeforeAfter label="P95 initial load" before="8s" after="500ms" />
 
-## The CI pipeline, which is also a product
+<Draft>
 
-Eighteen minutes to four.
+Did usage change once the app was fast? Sessions per user per day, or time between sessions,
+before and after, from PostHog. If you have that number it is the strongest sentence on this page.
+If you don't, leave this section as it is.
 
-A CI pipeline is a product with three users, and I was one of them. At eighteen minutes you
-context-switch, and the cost of a pull request is not the review — it is the two hours of
-half-attention that follow. At four minutes you wait. You stay in the problem.
+</Draft>
 
-> **TODO — Alberto:** What was the eighteen minutes? Parallelization, caching, cutting a
-> redundant install, splitting the test suite? Two or three sentences.
+## CI is a product too
 
-## Domains, because product needs them too
+When CI takes eighteen minutes, you switch to something else and lose the thread. At four minutes
+you wait for it and stay on the problem. Getting it fast is what made continuous integration a
+habit for the team instead of a rule.
 
-I set the Domain-Driven Design and Clean Architecture boundaries the codebase now follows. This
-is usually framed as an engineering concern, and at Prefix it isn't one.
+<BeforeAfter label="CI pipeline" before="18min" after="4min" />
 
-We serve several distinct kinds of user — the technician in the field, the manager assigning the
-work, the customer who wants to know when someone is arriving. Each has a different mental model
-of the same events. When those models are tangled together in the code, they get tangled together
-in the product conversation, and you end up in a design review arguing about a database table
-when you meant to argue about a person's job.
+<Draft>
 
-Naming the domains properly meant we could say "that belongs to Scheduling, not Coverage" and
-have it mean something to a designer.
+What made up the eighteen minutes, and what did you change? Caching, parallel jobs, splitting the
+test suite, removing a duplicate install? Two or three sentences.
 
-## What I built
+</Draft>
 
-Notifications. A coverage map, in Leaflet. The dashboard. A long series of unglamorous UX
-corrections drawn from watching PostHog recordings of people using the thing badly, which is the
-most reliably humbling activity available to a product engineer.
+## Domains for different users
 
-> **TODO — Alberto:** Pick *one* of these and tell the story properly. The coverage map is
-> probably the most interesting — geographic data, Leaflet, and presumably some real decisions
-> about clustering and performance at zoom. A hiring manager would rather read four paragraphs
-> about one map than one sentence about four features.
+I set Domain-Driven Design and Clean Architecture as the principles the codebase follows. Prefix
+serves several kinds of users: the technician in the field, the manager assigning the work, the
+customer waiting for someone to arrive. Each of them sees the same events differently.
+
+When those views are mixed together in the code, they get mixed together in product discussions
+too, and you end up arguing about a database table when you meant to talk about someone's job.
+With clear domains we can say "that belongs to Scheduling, not Coverage" and a designer knows what
+we mean.
+
+## What I shipped
+
+Notifications, a coverage map built with Leaflet, the dashboard, and a long list of UX fixes that
+came from watching PostHog recordings of real people getting stuck. I prototype in v0 and Lovable
+to agree on a direction before building, and I write specs and implement them with Claude Code.
+
+<Draft>
+
+Pick one of these and tell it properly. The coverage map is probably the best one: geographic
+data, Leaflet, and the decisions you made about clustering and performance as you zoom. Four
+paragraphs about one map beat one sentence about four features.
+
+</Draft>
+
+<Draft>
+
+What would you do differently if you started again?
+
+</Draft>

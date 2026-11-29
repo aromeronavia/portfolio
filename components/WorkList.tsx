@@ -29,9 +29,10 @@ function Row({ role }: { role: Role }) {
           {role.role}
         </p>
 
-        <p className="mt-2.5 max-w-[62ch] text-[0.863rem] leading-[1.65] text-muted">
+        {/* A div, not a p: descriptions hold their own paragraphs and lists. */}
+        <div className="mt-2.5 max-w-[62ch] space-y-2 text-[0.863rem] leading-[1.65] text-muted [&_li]:relative [&_li]:pl-4 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:text-faint [&_li]:before:content-['–'] [&_ul]:space-y-1.5">
           {role.description}
-        </p>
+        </div>
       </div>
 
       <p className="hidden text-right font-mono text-xs text-faint md:block">{role.period}</p>

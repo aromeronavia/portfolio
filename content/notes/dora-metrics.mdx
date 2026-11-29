@@ -1,0 +1,52 @@
+---
+title: DORA metrics only work if the number bothers someone
+date: 2026-11-28
+summary: >-
+  I introduced DORA metrics across 25 engineers at Keep. Time to merge fell from nine days to two in
+  some teams and didn't move in others. The difference wasn't the dashboard.
+draft: true
+---
+
+At Keep we had 25 engineers and no shared idea of whether we were fast or slow. Everyone had an
+opinion, and the opinions disagreed.
+
+So I introduced DORA metrics: deployment frequency, lead time for changes, change failure rate and
+time to restore service. We measured them with Span.app and Pullpo.io.
+
+## The dashboard is not the point
+
+The point is turning a feeling into a fact. "Review is slow" is a complaint. "Time to merge is nine
+days on this team and two on that one" is a question you can investigate: what does the fast team
+do differently?
+
+<Draft>
+
+What did the fast teams do differently? Smaller PRs, review rotations, a merge SLA, pairing? Be
+concrete.
+
+</Draft>
+
+## It worked in some teams, not others
+
+<BeforeAfter label="Time to merge, some teams" before="9d" after="2d" />
+
+In some teams time to merge fell from nine days to two. In others it didn't move.
+
+The teams where it worked were the ones where the number bothered someone with the authority to
+change how review was done. Where nobody like that cared, the number became background noise.
+
+<Draft>
+
+Tell the story of one team where it worked and one where it didn't, without naming people. What
+would you do differently to make it work in the second team?
+
+</Draft>
+
+## What I'd tell another manager
+
+<Draft>
+
+Three or four short, practical points. For example: which metric to start with, how to present it
+so it doesn't feel like surveillance, and how long to wait before judging whether it's working.
+
+</Draft>

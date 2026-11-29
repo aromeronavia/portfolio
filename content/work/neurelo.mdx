@@ -4,78 +4,79 @@ company: Neurelo
 role: Founding Engineer
 period: 2022 — 2023
 summary: >-
-  A backend-as-a-service built from nothing: point it at a database, receive generated APIs and
-  automated migrations. I designed the first UI, wrote parts of the engine in Rust, and hired the
-  team. The company shut down in 2024.
+  A backend-as-a-service: connect a database, get auto-generated APIs and automated migrations. I
+  designed the first UI, shipped Custom Queries in the Rust engine, and helped hire the founding
+  product team. The company shut down in 2024.
 stack:
   - Rust
   - TypeScript
+  - React
   - Next.js
+  - Node.js
   - Prisma
   - OpenAPI
   - PostgreSQL
 metrics:
-  - value: "0 → 1"
-    label: Database to generated API
+  - value: "3"
+    label: Engineers on the first UI
+  - value: "2"
+    label: Upstream PRs merged
   - value: "2024"
     label: The year it shut down
 ---
 
-The pitch was one sentence, which is the only kind worth building: connect a database, get an
-API. Migrations handled. Documentation generated. No backend to write.
-
-I was a founding engineer. That title means the work has no shape yet, and neither does your job
-description.
+The pitch fit in one sentence: connect a database, get an API. Migrations handled, docs generated,
+no backend to write. I was a founding engineer, which means neither the product nor my job had a
+clear shape yet.
 
 ## The first UI
 
-I designed it in Figma and built it in Next.js.
+I designed our first UI in Figma and built it in Next.js with a team of three engineers.
 
-I am not a designer. I mention this because founding engineers are frequently asked to be one for
-a while, and the useful skill is not taste — it is knowing that a mediocre interface you can
-iterate on beats a beautiful one you are waiting for. We shipped something plain and legible, and
-then we watched people fail to use it, and then we fixed the places where they failed.
+I'm not a designer, but founding engineers often have to be one for a while. A plain interface you
+can iterate on beats a beautiful one you're still waiting for. We shipped something simple,
+watched people struggle with it, and fixed the places where they struggled.
 
-## Rust, and where the domain boundaries go
+## Custom Queries, in Rust
 
-The engine — custom queries, migrations, the machinery that turned a schema into an API — was
-Rust.
+The auto-generated APIs covered the common cases. For everything else, I jumped into the Rust
+codebase and shipped Custom Queries.
 
-Rust is opinionated about ownership, and a codebase that is opinionated about ownership will
-force you to be honest about your domain boundaries much earlier than a TypeScript one will. You
-cannot casually pass a mutable reference to a thing that three modules believe they own. The
-compiler makes you decide who owns it. I have written more forgiving code in more forgiving
-languages and it was worse code.
+We built raw SQL from Handlebars templates, and one day the queries started coming out invalid.
+The cause was in the library: handlebars-rust rendered arrays with a trailing comma, so
+`[1, 2, 3]` came out as `[1, 2, 3, ]`. Instead of working around it in our code, I fixed the
+renderer, added tests, and [sent the patch upstream](https://github.com/sunng87/handlebars-rust/pull/588).
+It was merged in June 2023.
 
-> **TODO — Alberto:** The custom queries project is the best technical story you have here.
-> You were building raw SQL from Handlebars templates, hit a hydration bug that produced
-> syntactically invalid queries, and fixed it upstream — that PR is on this site. Tell that
-> story properly: what were you templating, why did the hydration break the SQL, what did the
-> patch change? It shows a specific, unglamorous kind of competence: you hit a wall in someone
-> else's library, read it, fixed it, and got it merged rather than working around it.
+Rust also made me more honest about domain boundaries. You can't casually share a mutable
+reference to something three modules think they own; the compiler makes you decide who owns it.
+I've written code in more forgiving languages, and it was worse code.
 
 ## Hiring
 
-I hired our founding product team — engineers and a designer.
+I helped hire our founding product team: engineers and a designer.
 
-> **TODO — Alberto:** What did you learn about hiring that you did not know before? What did you
-> screen for that turned out not to matter? Two paragraphs. Most engineers cannot write this
-> section at all, which is exactly why it is worth writing.
+<Draft>
+
+What did you learn about hiring that you didn't know before? What did you screen for that turned
+out not to matter? Two paragraphs. Most engineers can't write this section, which is why it's
+worth writing.
+
+</Draft>
 
 ## It shut down
 
-Neurelo shut down in 2024.
+Neurelo shut down in 2024. I could leave it off this site, but a portfolio with only successes is
+a marketing document, and readers can tell.
 
-I could leave this off the site. Most people would. But a portfolio that only contains successes
-is not a record of a career, it is a marketing document, and everyone reading it knows the
-difference.
+We built the product and it worked. What I took away is that good engineering and a company's
+survival are less connected than engineers would like. That's not a reason to be less careful. It's
+a reason to choose carefully where you spend the care.
 
-We built the thing. It worked. The market did not arrive, or it arrived somewhere else, or we
-were early — I have my theories and none of them are load-bearing. What I took from it is that
-the quality of the engineering and the survival of the company are less correlated than
-engineers would like, and that this is not an argument for engineering less carefully. It is an
-argument for choosing carefully what you point the care at.
+<Draft>
 
-> **TODO — Alberto:** Replace the theorizing above with what you actually believe happened. Be
-> specific and be generous to the people involved. This is the section a good engineering manager
-> will read most closely, because it is the only one that tells them how you think about failure.
+Replace the general reflection above with what you actually believe happened. Be specific and
+generous to the people involved. A good engineering manager will read this section most closely,
+because it shows how you think about failure.
+
+</Draft>

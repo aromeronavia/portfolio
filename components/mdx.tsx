@@ -1,8 +1,12 @@
 import type { MDXComponents } from "mdx/types";
 import { Metric } from "@/components/Metric";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { Draft } from "@/components/Draft";
 
 export const mdxComponents: MDXComponents = {
   Metric,
+  BeforeAfter,
+  Draft,
   h2: (props) => (
     <h2
       className="mt-14 mb-4 font-display text-2xl font-light tracking-tight text-ink"
@@ -17,7 +21,7 @@ export const mdxComponents: MDXComponents = {
       {...props}
     />
   ),
-  ul: (props) => <ul className="mb-5 space-y-2 pl-5" {...props} />,
+  ul: (props) => <ul className="mb-5 list-disc space-y-2 pl-5" {...props} />,
   ol: (props) => <ol className="mb-5 list-decimal space-y-2 pl-5" {...props} />,
   li: (props) => (
     <li

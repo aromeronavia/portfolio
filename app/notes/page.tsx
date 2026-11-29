@@ -46,6 +46,12 @@ export default function NotesPage() {
                         <span className="underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors group-hover:decoration-line">
                           {note.title}
                         </span>
+                        {/* Drafts only exist in `next dev`; this marks them so they aren't mistaken for published. */}
+                        {note.draft && (
+                          <span className="ml-2.5 rounded border border-dashed border-faint/60 px-1.5 py-0.5 font-mono text-[0.6rem] uppercase tracking-[0.1em] text-faint">
+                            Draft
+                          </span>
+                        )}
                       </h2>
                       <time
                         dateTime={note.date}

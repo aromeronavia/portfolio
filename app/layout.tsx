@@ -4,9 +4,22 @@ import Script from "next/script";
 import { site } from "@/site.config";
 import "./globals.css";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+// Only the weights the site uses. Fraunces is always font-light, and the italic is
+// loaded for real: without it the browser fakes a slant on the hero's accent clause.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: "300",
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-jetbrains",
+  display: "swap",
+});
 
 const description =
   "Senior product engineer in Guadalajara, Mexico";
